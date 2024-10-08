@@ -7,12 +7,12 @@
  * Author URI:      https://coinsnap.io/
  * Text Domain:     coinsnap-for-woocommerce
  * Domain Path:     /languages
- * Version:         1.1.2
+ * Version:         1.1.3
  * Requires PHP:    7.4
- * Tested up to:    6.4
+ * Tested up to:    6.6.1
  * Requires at least: 5.2
  * WC requires at least: 6.0
- * WC tested up to: 8.9.3
+ * WC tested up to: 9.1.2
  * License:         GPL2
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -27,7 +27,7 @@ use Coinsnap\WC\Helper\Logger;
 
 defined( 'ABSPATH' ) || exit();
 define( 'COINSNAP_PHP_VERSION', '7.4' );
-define( 'COINSNAP_VERSION', '1.1.2' );
+define( 'COINSNAP_VERSION', '1.1.3' );
 define( 'COINSNAP_VERSION_KEY', 'coinsnap_version' );
 define( 'COINSNAP_PLUGIN_FILE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COINSNAP_PLUGIN_URL', plugin_dir_url(__FILE__ ) );
