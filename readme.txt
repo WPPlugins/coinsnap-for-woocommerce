@@ -4,7 +4,7 @@ Tags: Lightning, SATS, bitcoin, WooCommerce, payment gateway
 Requires at least: 5.2
 Tested up to: 6.7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -233,4 +233,7 @@ Plugin's page on Coinsnap website: https://coinsnap.io/en/coinsnap-woocommerce-p
 * Coinsnap connection errors exception update.
 * Update of Coinsnap gateway icon upload functionality.
 * Update of payment method name by default (Bitcoin-Lightning)
+
+= 1.1.7 :: 2024-12-10 =
+* Fixed bug in ConnectException handler.
 
