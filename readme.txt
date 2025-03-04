@@ -1,10 +1,8 @@
 === Bitcoin payment for WooCommerce ===
 Contributors: coinsnap
 Tags: Lightning, SATS, bitcoin, WooCommerce, payment gateway
-Requires at least: 5.2
 Tested up to: 6.7
-Requires PHP: 7.4
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +55,7 @@ Coinsnap’s Bitcoin payment plugin for WooCommerce makes it amazingly simple fo
 = More information: =
 
 * Demo Store: [https://woocommerce.coinsnap.org/](https://woocommerce.coinsnap.org/)
-* Product page: [https://coinsnap.io/en/coinsnap-for-woocommerce-plugin/](https://coinsnap.io/en/coinsnap-for-woocommerce-plugin/)
+* Product page: [https://coinsnap.io/coinsnap-for-woocommerce-plugin/](https://coinsnap.io/coinsnap-for-woocommerce-plugin/)
 * Installation Guide: [https://coinsnap.io/coinsnap-for-woocommerce-installation-guide/](https://coinsnap.io/coinsnap-for-woocommerce-installation-guide/)
 * Github plugin page: [https://github.com/Coinsnap/Coinsnap-for-Woocommerce](https://github.com/Coinsnap/Coinsnap-for-Woocommerce)
 
@@ -269,3 +267,8 @@ If you have any other questions, please use our support area. After you have reg
 
 = 1.1.10 :: 2025-01-27 =
 * Added Coinsnap server connection check indication in backend.
+
+= 1.1.11 :: 2025-02-09 =
+* Update: Coinsnap server connection check indication in backend marks as "WooCommerce".
+* Default WooCommerce status for "Settled" is "Completed".
+* Compatibility with WooCommerce 9.6.x. is tested.
