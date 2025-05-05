@@ -33,10 +33,4 @@ jQuery(function ($) {
             $('#coinsnapConnectionStatus').html('<span class="'+resultClass+'">'+ connectionCheckResponse.message +'</span>');
         }
     });
-    
-    
-    
-    
-    
-    
 });
