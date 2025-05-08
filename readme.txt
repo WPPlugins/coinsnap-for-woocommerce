@@ -2,7 +2,7 @@
 Contributors: coinsnap
 Tags: Lightning, SATS, bitcoin, WooCommerce, payment gateway
 Tested up to: 6.8
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -212,12 +212,13 @@ If you have any other questions, please use our support area. After you have reg
 5. You find these data in your Coinsnap backend
 6. Add these strings in fields 2 and 3, respectively
 7. Go to „Payments“ tab in the WooCommerce settings to activate Bitcoin payment (1)
-8. Customize the checkout process according to your needs 
+8. Customize the checkout process according to your needs
 9. Bitcoin payment activated
-10. Coinsnap plugin connected
-11. Download Coinsnap for WooCommerce on github
-12. QR code on the Bitcoin payment page
-13. Invoice is paid
+10. Coinsnap plugin connected to Coinsnap payment gateway
+11. Coinsnap plugin connected to BTCPay server
+12. Download Coinsnap for WooCommerce on github
+13. QR code on the Bitcoin payment page
+14. Invoice is paid
 
 == Changelog ==
 = 1.0.0 :: 2023-08-03 =
@@ -298,3 +299,8 @@ If you have any other questions, please use our support area. After you have reg
 = 1.3.5 :: 2025-05-05 =
 * Update: Prevented redirect to BTCPay server if payment amount is less than 0.000005869 BTC (0.50 EUR) for onchain payments, 0.000001 BTC (1 SAT) for Lightning payment or currency in not supported.
 * Update: BTCPay setup wizard is added in BTCPay server settings.
+
+= 1.3.6 :: 2025-05-06 =
+* Update: Minimum order amount is added to connection status notice.
+* Update: Woocommerce store admin can choose where to show connection status notice and hide it from all the Admin pages.
+* Compatibility with WooCommerce 9.8.4. is tested.
