@@ -145,7 +145,7 @@ class GlobalSettings extends \WC_Settings_Page {
 		'desc' => _x( 'Makes Satoshis/Sats available as currency "SAT" (can be found in WooCommerce->Settings->General) and handles conversion to Bitcoin before creating the invoice on BTCPay server', 'global_settings', 'coinsnap-for-woocommerce' ),
 		'id' => 'coinsnap_sats_mode'
             ],
-            
+            /*
             'connection_status_display' => [
                 'title'     => esc_html_x( 'Display connection status', 'global_settings','coinsnap-for-woocommerce' ),
 		'type'      => 'select',
@@ -156,7 +156,7 @@ class GlobalSettings extends \WC_Settings_Page {
                 ],
                 'id' => 'coinsnap_connection_status_display',
             ],
-                    
+            */      
             'autoredirect' => [
                 'title' => __( 'Redirect after payment', 'coinsnap-for-woocommerce' ),
 		'type' => 'checkbox',
@@ -300,12 +300,9 @@ class GlobalSettings extends \WC_Settings_Page {
     }
     
     public function coinsnap_output_custom_markup_field($value) {
-        //$_provider = get_option('coinsnap_provider');
-        //if($_provider === 'btcpay'){
-            echo '<tr valign="top">';
-            echo (!empty($value['title']))? '<th scope="row" class="titledesc">' . esc_html($value['title']) . '</th>' : '<th scope="row" class="titledesc">&nbsp;</th>';
-            echo '<td class="forminp" id="'.esc_html($value['id']).'">'.wp_kses($value['markup'],['button' => array('class' => true,'id' => true,'target' => true)]).'</td>';
-            echo '</tr>';
-        //}
+        echo '<tr valign="top">';
+        echo (!empty($value['title']))? '<th scope="row" class="titledesc">' . esc_html($value['title']) . '</th>' : '<th scope="row" class="titledesc">&nbsp;</th>';
+        echo '<td class="forminp" id="'.esc_html($value['id']).'">'.wp_kses($value['markup'],['button' => array('class' => true,'id' => true,'target' => true)]).'</td>';
+        echo '</tr>';
     }
 }
