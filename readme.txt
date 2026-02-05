@@ -2,7 +2,7 @@
 Contributors: coinsnap
 Tags: Lightning, SATS, bitcoin, WooCommerce, payment gateway
 Tested up to: 6.9
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -397,3 +397,6 @@ If you have any other questions, please use our support area. After you have reg
 * Updated PHP files protection.
 * Compatibility with WooCommerce 10.4.3 is tested.
 
+= 1.7.3 :: 2026-02-05 =
+* Updated Coinsnap settings form.
+* Compatibility with Wordpress 6.9.1 is tested.
