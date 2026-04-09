@@ -1,0 +1,649 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Bitcoin payment for WooCommerce\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-08 11:31+0000\n"
+"PO-Revision-Date: 2026-04-08 18:24+0000\n"
+"Last-Translator: admin\n"
+"Language-Team: German\n"
+"Language: de-DE\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.3; wp-6.9.4; php-8.1.34\n"
+"X-Domain: coinsnap-for-woocommerce"
+
+#: includes/Helper/SettingsHelper.php:15
+msgid "Bitcoin + Lightning"
+msgstr "Bitcoin + Lightning"
+
+#: includes/Gateway/AbstractGateway.php:125
+msgid "Bitcoin discount"
+msgstr "Bitcoin-Rabatt"
+
+#. Name of the plugin
+msgid "Bitcoin payment for WooCommerce"
+msgstr "Bitcoin-Zahlung für WooCommerce"
+
+#: includes/Admin/GlobalSettings.php:227
+msgid "BTCPay connection error."
+msgstr "Fehler bei der Verbindung zu BTCPay."
+
+#: includes/Gateway/AbstractGateway.php:160
+msgid "Button Text"
+msgstr "Schaltflächentext"
+
+#: includes/Gateway/AbstractGateway.php:264
+msgid "Can't process order. Please contact us if the problem persists."
+msgstr ""
+"Die Bestellung kann nicht bearbeitet werden. Bitte kontaktieren Sie uns, "
+"falls das Problem weiterhin besteht."
+
+#. 1: Currency
+#: includes/Gateway/AbstractGateway.php:180
+#, php-format
+msgid "Choose discount type: %1$s or percents"
+msgstr "Rabattart auswählen: %1$s oder Prozent"
+
+#. Author of the plugin
+#: includes/Admin/GlobalSettings.php:18
+msgid "Coinsnap"
+msgstr "Coinsnap"
+
+#: includes/Gateway/DefaultGateway.php:19
+msgid "Coinsnap Bitcoin-Lightning gateway"
+msgstr "Coinsnap Bitcoin-Lightning-Gateway"
+
+#: includes/Admin/GlobalSettings.php:227
+msgid "Coinsnap connection error."
+msgstr "Verbindungsfehler bei Coinsnap."
+
+#: includes/Gateway/AbstractGateway.php:148 
+#: includes/Helper/SettingsHelper.php:14
+msgid ""
+"Controls the name of this payment method as displayed to the customer during "
+"checkout."
+msgstr ""
+"Legt den Namen dieser Zahlungsmethode fest, wie er dem Kunden beim "
+"Bezahlvorgang angezeigt wird."
+
+#: includes/Admin/GlobalSettings.php:220
+msgid "Could not register a new webhook on the store "
+msgstr "Ein neuer Webhook konnte im Shop nicht registriert werden "
+
+#: coinsnap-for-woocommerce.php:575
+msgid "Could not register a new webhook on the store."
+msgstr "Ein neuer Webhook konnte im Shop nicht registriert werden."
+
+#. 1: Currency
+#: includes/Gateway/AbstractGateway.php:328
+#, php-format
+msgid "Currency %1$s is not supported by Coinsnap"
+msgstr "Die Währung %1$s wird von Coinsnap nicht unterstützt"
+
+#: includes/Gateway/AbstractGateway.php:153 
+#: includes/Helper/SettingsHelper.php:19
+msgid "Customer Message"
+msgstr "Kundenmeldung"
+
+#: includes/Admin/GlobalSettings.php:156
+msgid "Debug Log"
+msgstr "Debug-Protokoll"
+
+#: coinsnap-for-woocommerce.php:498
+msgid "Debug log"
+msgstr "Debug-Protokoll"
+
+#: includes/Admin/GlobalSettings.php:270
+msgid "Did not try to connect to API because API Key parameter was missing"
+msgstr ""
+"Es wurde kein Versuch unternommen, eine Verbindung zur API herzustellen, da "
+"der Parameter „API-Schlüssel“ fehlte"
+
+#: includes/Admin/GlobalSettings.php:256
+msgid "Did not try to connect to API because Server URL parameter was missing"
+msgstr ""
+"Es wurde kein Versuch unternommen, eine Verbindung zur API herzustellen, da "
+"der Parameter „Server-URL“ fehlte"
+
+#: includes/Admin/GlobalSettings.php:263
+msgid "Did not try to connect to API because Store Id parameter was missing"
+msgstr ""
+"Es wurde kein Versuch unternommen, eine Verbindung zur API herzustellen, da "
+"der Parameter „Store-ID“ fehlte"
+
+#: includes/Gateway/AbstractGateway.php:193
+msgid "Discount amount"
+msgstr "Rabattbetrag"
+
+#: includes/Gateway/AbstractGateway.php:209
+msgid "Discount amount in percents (%)"
+msgstr "Rabattbetrag in Prozent (%)"
+
+#: includes/Gateway/AbstractGateway.php:207
+msgid "Discount amount, %"
+msgstr "Rabattbetrag, %"
+
+#. 1: Currency
+#: includes/Gateway/AbstractGateway.php:191
+#, php-format
+msgid "Discount amount, %1$s"
+msgstr "Rabattbetrag, %1$s"
+
+#: includes/Gateway/AbstractGateway.php:175 
+#: includes/Gateway/AbstractGateway.php:177
+msgid "Discount type"
+msgstr "Rabattart"
+
+#: coinsnap-for-woocommerce.php:499
+msgid "Docs"
+msgstr "Dokumente"
+
+#: includes/Gateway/AbstractGateway.php:167 
+#: includes/Gateway/AbstractGateway.php:169
+msgid "Enable discount"
+msgstr "Rabatt aktivieren"
+
+#: includes/Gateway/AbstractGateway.php:140
+msgid "Enable this payment gateway"
+msgstr "Dieses Zahlungsgateway aktivieren"
+
+#: includes/Gateway/AbstractGateway.php:138
+msgid "Enabled/Disabled"
+msgstr "Aktiviert/Deaktiviert"
+
+#. 1: Error message
+#: includes/Admin/GlobalSettings.php:237
+#, php-format
+msgid ""
+"Error fetching data for this API key from server. Please check if the key is "
+"valid. Error: %1$s"
+msgstr ""
+"Beim Abrufen der Daten für diesen API-Schlüssel vom Server ist ein Fehler "
+"aufgetreten. Bitte überprüfen Sie, ob der Schlüssel gültig ist. Fehler: %1$s"
+
+#: coinsnap-for-woocommerce.php:539
+msgid ""
+"Error on verifiying redirected API Key with stored BTCPay Server url. "
+"Aborting API wizard. Please try again or continue with manual setup."
+msgstr ""
+"Fehler bei der Überprüfung des weitergeleiteten API-Schlüssels mit der "
+"gespeicherten BTCPay-Server-URL. Der API-Assistent wird abgebrochen. Bitte "
+"versuchen Sie es erneut oder fahren Sie mit der manuellen Einrichtung fort."
+
+#: coinsnap-for-woocommerce.php:589
+msgid "Error processing the data from Coinsnap. Please try again."
+msgstr ""
+"Bei der Verarbeitung der Daten von Coinsnap ist ein Fehler aufgetreten. "
+"Bitte versuche es erneut."
+
+#: includes/Gateway/AbstractGateway.php:182
+msgid "Fixed"
+msgstr "Behoben"
+
+#: includes/Gateway/AbstractGateway.php:366
+msgid "Gateway Icon:"
+msgstr "Gateway-Symbol:"
+
+#: includes/Helper/OrderStates.php:38
+msgctxt "global_settings"
+msgid "- no mapping / defaults -"
+msgstr "- keine Zuordnung / Standardwerte -"
+
+#: includes/Admin/GlobalSettings.php:83
+msgctxt "global_settings"
+msgid "<a href=\"#\" class=\"btcpay-apikey-link\">Check connection</a>"
+msgstr "<a href=\"#\" class=\"btcpay-apikey-link\">Verbindung prüfen</a>"
+
+#. 1: Plugin version 2: PHP Version
+#: includes/Admin/GlobalSettings.php:43
+#, php-format
+msgctxt "global_settings"
+msgid ""
+"<div id=\"coinsnapConnectionStatus\"></div><p>This plugin version is %1$s "
+"and your PHP version is %2$s. <br/><br/>Thank you for using Coinsnap!</p>"
+msgstr ""
+"<div id=\"coinsnapConnectionStatus\"></div><p>Diese Plugin-Version ist %1$s "
+"und Ihre PHP-Version ist %2$s. <br/><br/>Vielen Dank, dass Sie Coinsnap "
+"nutzen!</p>"
+
+#: includes/Admin/GlobalSettings.php:69 includes/Admin/GlobalSettings.php:110
+msgctxt "global_settings"
+msgid "API Key*"
+msgstr "API-Schlüssel*"
+
+#: includes/Admin/GlobalSettings.php:39
+msgctxt "global_settings"
+msgid "Bitcoin & Lightning Server Settings"
+msgstr "Einstellungen für Bitcoin- und Lightning-Server"
+
+#: includes/Admin/GlobalSettings.php:80
+msgctxt "global_settings"
+msgid "BTCPay server URL*"
+msgstr "URL des BTCPay-Servers*"
+
+#: includes/Helper/OrderStates.php:61
+msgctxt "global_settings"
+msgid ""
+"By keeping default behavior for the \"Settled\" status you make sure that "
+"WooCommerce handles orders of virtual and downloadable products only "
+"properly and set those orders to \"complete\" instead of \"processing\" like "
+"for orders containing physical products."
+msgstr ""
+"Indem Sie das Standardverhalten für den Status „Abgeschlossen“ beibehalten, "
+"stellen Sie sicher, dass WooCommerce Bestellungen von virtuellen und "
+"herunterladbaren Produkten korrekt verarbeitet und diese Bestellungen auf "
+"„Abgeschlossen“ setzt, anstatt auf „In Bearbeitung“, wie es bei Bestellungen "
+"mit physischen Produkten der Fall ist."
+
+#: includes/Admin/GlobalSettings.php:72
+msgctxt "global_settings"
+msgid ""
+"Coinsnap API requires authentication with an API key.<br/>Generate your API "
+"key by visiting the <a href=\"https://app.coinsnap.io/register\" "
+"target=\"_blank\">Coinsnap registration Page</a>."
+msgstr ""
+"Für die Coinsnap-API ist eine Authentifizierung mit einem API-Schlüssel "
+"erforderlich.<br/>Erstellen Sie Ihren API-Schlüssel, indem Sie die <a "
+"href=\"https://app.coinsnap.io/register\" target=\"_blank\">Anmeldeseite von "
+"Coinsnap</a>."
+
+#: includes/Admin/GlobalSettings.php:150
+msgctxt "global_settings"
+msgid "Custom return URL after successful payment (default URL if blank)"
+msgstr ""
+"Benutzerdefinierte Weiterleitungs-URL nach erfolgreicher Zahlung (Standard-"
+"URL, falls das Feld leer ist)"
+
+#. 1: Logs link
+#: includes/Admin/GlobalSettings.php:161
+#, php-format
+msgctxt "global_settings"
+msgid ""
+"Enable logging (<small><a href=\"%1$s\" target=\"_blank\">View Logs</a>"
+"</small>)"
+msgstr ""
+"Protokollierung aktivieren (<small><a href=\"%1$s\" target=\"_blank\">"
+"Protokolle anzeigen</a></small>)"
+
+#: includes/Helper/OrderStates.php:26
+msgctxt "global_settings"
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#: includes/Admin/GlobalSettings.php:127
+msgctxt "global_settings"
+msgid ""
+"If you want customer email, address, etc. sent to Coinsnap enable this "
+"option. By default for privacy and GDPR reasons this is disabled."
+msgstr ""
+"Wenn Sie möchten, dass E-Mail-Adressen, Anschriften usw. Ihrer Kunden an "
+"Coinsnap übermittelt werden, aktivieren Sie diese Option. Aus "
+"Datenschutzgründen und aufgrund der DSGVO ist diese Option standardmäßig "
+"deaktiviert."
+
+#: includes/Admin/GlobalSettings.php:135
+msgctxt "global_settings"
+msgid ""
+"Makes Satoshis/Sats available as currency \"SAT\" (can be found in "
+"WooCommerce->Settings->General) and handles conversion to Bitcoin before "
+"creating the invoice on BTCPay server"
+msgstr ""
+"Stellt Satoshis/Sats als Währung „SAT“ zur Verfügung (zu finden unter "
+"WooCommerce -> Einstellungen -> Allgemein) und übernimmt die Umrechnung in "
+"Bitcoin, bevor die Rechnung auf dem BTCPay-Server erstellt wird"
+
+#: includes/Helper/OrderStates.php:25
+msgctxt "global_settings"
+msgid "New"
+msgstr "Neu"
+
+#: includes/Admin/GlobalSettings.php:48
+msgctxt "global_settings"
+msgid "Payment provider"
+msgstr "Zahlungsanbieter"
+
+#: includes/Helper/OrderStates.php:28
+msgctxt "global_settings"
+msgid "Processing"
+msgstr "In Bearbeitung"
+
+#: includes/Admin/GlobalSettings.php:142
+msgctxt "global_settings"
+msgid "Redirect to Thank You page after payment automatically"
+msgstr "Nach der Zahlung automatisch zur Dankesseite weiterleiten"
+
+#: includes/Helper/OrderStates.php:27
+msgctxt "global_settings"
+msgid "Settled"
+msgstr "Abgewickelt"
+
+#: includes/Admin/GlobalSettings.php:91
+msgctxt "global_settings"
+msgid "Setup wizard"
+msgstr "Einrichtungsassistent"
+
+#: includes/Admin/GlobalSettings.php:58 includes/Admin/GlobalSettings.php:99
+msgctxt "global_settings"
+msgid "Store ID*"
+msgstr "Store-ID*"
+
+#: includes/Admin/GlobalSettings.php:112
+msgctxt "global_settings"
+msgid "Your BTCPay server API Key. You can generate it in your BTCPay Server."
+msgstr ""
+"Dein BTCPay-Server-API-Schlüssel. Du kannst ihn in deinem BTCPay-Server "
+"generieren."
+
+#: includes/Admin/GlobalSettings.php:82
+msgctxt "global_settings"
+msgid "Your BTCPay server URL."
+msgstr "Die URL Ihres BTCPay-Servers."
+
+#: includes/Admin/GlobalSettings.php:101
+msgctxt "global_settings"
+msgid ""
+"Your BTCPay Store ID. You can find it on the store settings page on your "
+"BTCPay Server."
+msgstr ""
+"Ihre BTCPay-Shop-ID. Sie finden sie auf der Seite mit den Shop-Einstellungen "
+"Ihres BTCPay-Servers."
+
+#: includes/Admin/GlobalSettings.php:71
+msgctxt "global_settings"
+msgid ""
+"Your Coinsnap API Key. You can find it on the store settings page on your "
+"Coinsnap Server."
+msgstr ""
+"Dein Coinsnap-API-Schlüssel. Du findest ihn auf der Seite mit den Shop-"
+"Einstellungen auf deinem Coinsnap-Server."
+
+#: includes/Admin/GlobalSettings.php:60
+msgctxt "global_settings"
+msgid ""
+"Your Coinsnap Store ID. You can find it on the store settings page on your "
+"<a href=\"https://app.coinsnap.io/\" target=\"_blank\">Coinsnap account</a>."
+msgstr ""
+"Ihre Coinsnap-Shop-ID. Sie finden sie auf der Seite mit den Shop-"
+"Einstellungen in Ihrem <a href=\"https://app.coinsnap.io/\" "
+"target=\"_blank\">Coinsnap-Konto</a>."
+
+#. Author URI of the plugin
+msgid "https://coinsnap.io/"
+msgstr "https://coinsnap.io/"
+
+#. URI of the plugin
+msgid "https://coinsnap.io/shop-systems/woocommerce/"
+msgstr "https://coinsnap.io/shop-systems/woocommerce/"
+
+#: includes/Gateway/AbstractGateway.php:429
+msgid "Insert image"
+msgstr "Bild einfügen"
+
+#: coinsnap-for-woocommerce.php:500
+msgid "Installation guide"
+msgstr "Installationsanleitung"
+
+#: includes/Gateway/AbstractGateway.php:557
+msgid ""
+"Invoice (partial) payment incoming (unconfirmed) after invoice was already "
+"expired."
+msgstr "(Teil-)Zahlungseingang (unbestätigt) nach Ablauf der Zahlungsfrist."
+
+#: includes/Gateway/AbstractGateway.php:561
+msgid ""
+"Invoice (partial) payment incoming (unconfirmed). Waiting for settlement."
+msgstr ""
+"(Teil-)Zahlung der Rechnung eingegangen (unbestätigt). Warten auf Abwicklung."
+
+#. 1: Amount, 2: Currency
+#: includes/Gateway/AbstractGateway.php:333
+#, php-format
+msgid "Invoice amount cannot be less than %1$s %2$s"
+msgstr "Der Rechnungsbetrag darf nicht unter %1$s %2$s"
+
+#: includes/Gateway/AbstractGateway.php:611
+msgid "Invoice became invalid."
+msgstr "Die Rechnung ist ungültig geworden."
+
+#: includes/Gateway/AbstractGateway.php:599
+msgid "Invoice expired but was paid partially, please check."
+msgstr ""
+"Die Rechnung ist abgelaufen, wurde jedoch teilweise bezahlt. Bitte "
+"überprüfen Sie dies."
+
+#: includes/Gateway/AbstractGateway.php:602
+msgid "Invoice expired."
+msgstr "Die Rechnung ist abgelaufen."
+
+#: includes/Gateway/AbstractGateway.php:609
+msgid "Invoice manually marked invalid."
+msgstr "Rechnung manuell als ungültig markiert."
+
+#: includes/Gateway/AbstractGateway.php:592
+msgid "Invoice payment received fully, waiting for settlement."
+msgstr "Die Rechnung wurde vollständig bezahlt, wartet auf die Abwicklung."
+
+#: includes/Gateway/AbstractGateway.php:576
+msgid "Invoice payment settled."
+msgstr "Rechnung abgewickelt."
+
+#: includes/Gateway/AbstractGateway.php:201
+msgid "Max discount amount for fixed discount, %"
+msgstr "Maximaler Rabattbetrag für einen festen Rabatt, %"
+
+#: includes/Gateway/AbstractGateway.php:199
+msgid "Max discount amount, %"
+msgstr "Maximaler Rabattbetrag, %"
+
+#: includes/Gateway/AbstractGateway.php:155 
+#: includes/Helper/SettingsHelper.php:21
+msgid "Message to explain how the customer will be paying for the purchase."
+msgstr "Mitteilung zur Erläuterung der Zahlungsmodalitäten für den Kauf."
+
+#: coinsnap-for-woocommerce.php:227
+msgid "Min order amount is"
+msgstr "Der Mindestbestellwert beträgt"
+
+#: coinsnap-for-woocommerce.php:230
+msgid "No payment method is configured"
+msgstr "Es ist keine Zahlungsmethode konfiguriert"
+
+#: includes/Gateway/AbstractGateway.php:233 
+#: includes/Gateway/AbstractGateway.php:248
+msgid "No payment method is configured on BTCPay server"
+msgstr "Auf dem BTCPay-Server ist keine Zahlungsmethode konfiguriert"
+
+#: coinsnap-for-woocommerce.php:445
+msgid "Payment failed"
+msgstr "Die Zahlung ist fehlgeschlagen"
+
+#: coinsnap-for-woocommerce.php:439
+msgid "Payment processing"
+msgstr "Zahlungs in Bearbeitung"
+
+#: coinsnap-for-woocommerce.php:442
+msgid "Payment settled"
+msgstr "Payment abgewickelt"
+
+#: coinsnap-for-woocommerce.php:453
+msgid "Payment Status"
+msgstr "Zahlungsstatus"
+
+#: includes/Gateway/AbstractGateway.php:183
+msgid "Percentage"
+msgstr "Prozentsatz"
+
+#: coinsnap-for-woocommerce.php:583
+msgid ""
+"Please make sure you only select one store on the BTCPay API authorization "
+"page."
+msgstr ""
+"Bitte stellen Sie sicher, dass Sie auf der Autorisierungsseite der BTCPay-"
+"API nur einen Shop auswählen."
+
+#. 1: Link to settings page opening tag 2: Link to settings page closing tag
+#: coinsnap-for-woocommerce.php:350
+#, php-format
+msgid "Plugin is not configured yet, please %1$sconfigure the plugin here%2$s"
+msgstr ""
+"Das Plugin ist noch nicht konfiguriert. Bitte %1$skonfigurieren Sie das "
+"Plugin hier%2$s"
+
+#: includes/Admin/GlobalSettings.php:139
+msgid "Redirect after payment"
+msgstr "Weiterleitung nach der Zahlung"
+
+#: includes/Gateway/AbstractGateway.php:376
+msgid "Remove image"
+msgstr "Bild entfernen"
+
+#: includes/Admin/GlobalSettings.php:147
+msgid "Return URL after payment"
+msgstr "Weiterleitungs-URL nach der Zahlung"
+
+#: includes/Admin/GlobalSettings.php:132
+msgid "Sats-Mode"
+msgstr "Sats-Modus"
+
+#: includes/Admin/GlobalSettings.php:124
+msgid "Send customer data to Coinsnap"
+msgstr "Kundendaten an Coinsnap senden"
+
+#: coinsnap-for-woocommerce.php:497
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: coinsnap-for-woocommerce.php:567
+msgid ""
+"Successfully received api key and store id from BTCPay Server API. Please "
+"finish setup by saving this settings form."
+msgstr ""
+"Der API-Schlüssel und die Store-ID wurden erfolgreich von der BTCPay Server "
+"API abgerufen. Bitte schließen Sie die Einrichtung ab, indem Sie dieses "
+"Einstellungsformular speichern."
+
+#: includes/Admin/GlobalSettings.php:214
+msgid "Successfully registered a new webhook for store on Coinsnap Server."
+msgstr ""
+"Ein neuer Webhook für den Shop wurde erfolgreich auf dem Coinsnap-Server "
+"registriert."
+
+#: includes/Admin/GlobalSettings.php:215
+msgid "Successfully registered a new webhook for store on the server "
+msgstr ""
+"Ein neuer Webhook für den Shop wurde erfolgreich auf dem Server registriert"
+
+#: coinsnap-for-woocommerce.php:571
+msgid "Successfully registered a new webhook on BTCPay Server."
+msgstr "Ein neuer Webhook wurde erfolgreich auf dem BTCPay Server registriert."
+
+#: includes/Gateway/AbstractGateway.php:162
+msgid "Text on the button"
+msgstr "Text auf der Schaltfläche"
+
+#: coinsnap-for-woocommerce.php:375
+msgid ""
+"The PHP cURL extension is not installed. Make sure it is available otherwise "
+"this plugin will not work."
+msgstr ""
+"Die PHP-Erweiterung cURL ist nicht installiert. Stellen Sie sicher, dass sie "
+"verfügbar ist, da dieses Plugin sonst nicht funktioniert."
+
+#: includes/Gateway/AbstractGateway.php:146 
+#: includes/Helper/SettingsHelper.php:12
+msgid "Title"
+msgstr "Titel"
+
+#: coinsnap-for-woocommerce.php:145
+msgid "Transaction"
+msgstr "Transaktion"
+
+#: coinsnap-for-woocommerce.php:107
+msgid "Transaction details"
+msgstr "Transaktionsdetails"
+
+#: includes/Gateway/AbstractGateway.php:371
+msgid "Upload or select icon"
+msgstr "Symbol hochladen oder auswählen"
+
+#: includes/Gateway/AbstractGateway.php:428
+msgid "Use this image"
+msgstr "Verwende dieses Bild"
+
+#: coinsnap-for-woocommerce.php:117 coinsnap-for-woocommerce.php:126
+msgid "View details"
+msgstr "Details anzeigen"
+
+#: coinsnap-for-woocommerce.php:436
+msgid "Waiting for payment settlement"
+msgstr "Warten auf den Zahlungseingang"
+
+#: includes/Admin/GlobalSettings.php:201
+msgid "Webhook already exists, skipping webhook creation for store "
+msgstr ""
+"Der Webhook ist bereits vorhanden; die Erstellung des Webhooks für den Shop "
+"wird übersprungen"
+
+#. Description of the plugin
+msgid ""
+"With Coinsnap payment processing, you can accept Bitcoin and Lightning "
+"payments on your website or online store."
+msgstr ""
+"Mit der Zahlungsabwicklung von Coinsnap können Sie Bitcoin- und Lightning-"
+"Zahlungen auf Ihrer Website oder in Ihrem Online-Shop akzeptieren."
+
+#: coinsnap-for-woocommerce.php:369
+msgid ""
+"WooCommerce seems to be not installed. Make sure you do before you activate "
+"Coinsnap payment gateway."
+msgstr ""
+"WooCommerce scheint nicht installiert zu sein. Stellen Sie sicher, dass Sie "
+"dies tun, bevor Sie das Coinsnap-Zahlungsgateway aktivieren."
+
+#: coinsnap-for-woocommerce.php:262
+msgid "WooCommerce: API connection is not established"
+msgstr "WooCommerce: Die API-Verbindung konnte nicht hergestellt werden"
+
+#: coinsnap-for-woocommerce.php:238
+msgid "WooCommerce: BTCPay server is connected"
+msgstr "WooCommerce: Der BTCPay-Server ist verbunden"
+
+#: coinsnap-for-woocommerce.php:235
+msgid "WooCommerce: BTCPay server is disconnected"
+msgstr "WooCommerce: Die Verbindung zum BTCPay-Server wurde unterbrochen"
+
+#: coinsnap-for-woocommerce.php:237
+msgid "WooCommerce: Coinsnap server is connected"
+msgstr "WooCommerce: Der Coinsnap-Server ist verbunden"
+
+#: coinsnap-for-woocommerce.php:234
+msgid "WooCommerce: Coinsnap server is disconnected"
+msgstr "WooCommerce: Die Verbindung zum Coinsnap-Server wurde unterbrochen"
+
+#: coinsnap-for-woocommerce.php:190
+msgid "WooCommerce: empty gateway URL or API Key"
+msgstr "WooCommerce: Leere Gateway-URL oder API-Schlüssel"
+
+#: coinsnap-for-woocommerce.php:217
+msgid "WooCommerce: Error store loading. Wrong or empty Store ID"
+msgstr "WooCommerce: Fehler beim Laden des Shops. Falsche oder leere Shop-ID"
+
+#: includes/Helper/SettingsHelper.php:22
+msgid ""
+"You will be redirected to the Bitcoin-Lightning Payment Page to complete "
+"your purchase."
+msgstr ""
+"Sie werden zur Bitcoin-Lightning-Zahlungsseite weitergeleitet, um Ihren Kauf "
+"abzuschließen."
+
+#. 1: PHP version
+#: coinsnap-for-woocommerce.php:363
+#, php-format
+msgid ""
+"Your PHP version is %1$s but Coinsnap Payment plugin requires version 7.4+."
+msgstr ""
+"Ihre PHP-Version ist %1$s, das Coinsnap-Zahlungs-Plugin erfordert jedoch "
+"Version 7.4 oder höher."
