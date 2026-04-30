@@ -7,13 +7,13 @@
  * Author URI:      https://coinsnap.io/
  * Text Domain:     coinsnap-for-woocommerce
  * Domain Path:     /languages
- * Version:         1.7.6
+ * Version:         1.7.7
  * Requires PHP:    7.4
  * Tested up to:    6.9
  * Requires at least: 6.0
  * Requires Plugins: woocommerce
  * WC requires at least: 6.0
- * WC tested up to: 10.6.2
+ * WC tested up to: 10.7.0
  * License:         GPL2
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -30,7 +30,7 @@ use Coinsnap\WC\Helper\Logger;
 
 defined( 'ABSPATH' ) || exit();
 if(!defined('COINSNAP_WC_PHP_VERSION')){define( 'COINSNAP_WC_PHP_VERSION', '7.4' );}
-if(!defined('COINSNAP_WC_VERSION')){define( 'COINSNAP_WC_VERSION', '1.7.6' );}
+if(!defined('COINSNAP_WC_VERSION')){define( 'COINSNAP_WC_VERSION', '1.7.7' );}
 if(!defined('COINSNAP_VERSION_KEY')){define( 'COINSNAP_VERSION_KEY', 'coinsnap_version' );}
 if(!defined('COINSNAP_PLUGIN_FILE_PATH')){define( 'COINSNAP_PLUGIN_FILE_PATH', plugin_dir_path( __FILE__ ) );}
 if(!defined('COINSNAP_PLUGIN_URL')){define( 'COINSNAP_PLUGIN_URL', plugin_dir_url(__FILE__ ) );}
@@ -155,7 +155,7 @@ class CoinsnapWCPlugin {
     }
     
     public function coinsnapCheckoutHandler(){
-        $_nonce = filter_input(INPUT_POST,'_wpnonce',FILTER_SANITIZE_STRING);
+        $_nonce = filter_input(INPUT_POST,'_wpnonce',FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         if ( !wp_verify_nonce( $_nonce, 'coinsnap-ajax-nonce' ) ) {
             wp_die('Unauthorized!', '', ['response' => 401]);
         }
@@ -181,25 +181,31 @@ class CoinsnapWCPlugin {
     
     public function coinsnapConnectionHandler(){
         
-        $_nonce = filter_input(INPUT_POST,'_wpnonce',FILTER_SANITIZE_STRING);
+        $_nonce = filter_input(INPUT_POST,'_wpnonce',FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $_webhook = (filter_input(INPUT_POST,'webhookCheck',FILTER_SANITIZE_FULL_SPECIAL_CHARS) === 'true')? true : false;
         $apiHelper = new CoinsnapApiHelper();
         
-        if(empty($apiHelper->url) || empty($apiHelper->apiKey)){
+        $_provider = ($_webhook)? filter_input(INPUT_POST,'provider',FILTER_SANITIZE_FULL_SPECIAL_CHARS) : get_option('coinsnap_provider');
+        $apiUrl = ($_webhook)? COINSNAP_SERVER_URL : $apiHelper->url;
+        $storeId = ($_webhook)? filter_input(INPUT_POST,'storeId',FILTER_SANITIZE_FULL_SPECIAL_CHARS) : $apiHelper->storeId;
+        $apiKey = ($_webhook)? filter_input(INPUT_POST,'apiKey',FILTER_SANITIZE_FULL_SPECIAL_CHARS) : $apiHelper->apiKey;
+        
+        if(empty($apiUrl) || empty($apiKey)){
             $response = [
                     'result' => false,
-                    'message' => __('WooCommerce: empty gateway URL or API Key', 'coinsnap-for-woocommerce')
+                    'message' => __('Empty gateway URL or API Key', 'coinsnap-for-woocommerce')
             ];
             $this->sendJsonResponse($response);
         }
         
-        $_provider = get_option('coinsnap_provider');
-        $client = new \Coinsnap\Client\Invoice($apiHelper->url,$apiHelper->apiKey);
+        
+        $client = new \Coinsnap\Client\Invoice($apiUrl,$apiKey);
         $currency = strtoupper(get_option( 'woocommerce_currency' ));
         
         if($_provider === 'btcpay'){
             try {
-                $store = new \Coinsnap\Client\Store($apiHelper->url,$apiHelper->apiKey);            
-                $storePaymentMethods = $store->getStorePaymentMethods($apiHelper->storeId);
+                $store = new \Coinsnap\Client\Store($apiUrl,$apiKey);            
+                $storePaymentMethods = $store->getStorePaymentMethods($storeId);
 
                 if ($storePaymentMethods['code'] === 200) {
                     if($storePaymentMethods['result']['onchain'] && !$storePaymentMethods['result']['lightning'] && !$storePaymentMethods['result']['usdt']){
@@ -214,7 +220,7 @@ class CoinsnapWCPlugin {
                 Logger::debug($e->getMessage());
                 $response = [
                         'result' => false,
-                        'message' => __('WooCommerce: Error store loading. Wrong or empty Store ID', 'coinsnap-for-woocommerce')
+                        'message' => __('Error store loading. Wrong or empty Store ID', 'coinsnap-for-woocommerce')
                 ];
                 $this->sendJsonResponse($response);
             }
@@ -231,35 +237,41 @@ class CoinsnapWCPlugin {
         }
         
         $_message_disconnected = ($_provider !== 'btcpay')? 
-            __('WooCommerce: Coinsnap server is disconnected', 'coinsnap-for-woocommerce') :
-            __('WooCommerce: BTCPay server is disconnected', 'coinsnap-for-woocommerce');
+            __('Coinsnap server is disconnected. Please make sure your store is publicly reachable and your SSL certificate is valid.', 'coinsnap-for-woocommerce') :
+            __('BTCPay server is disconnected. Please make sure your store is publicly reachable and your SSL certificate is valid.', 'coinsnap-for-woocommerce');
         $_message_connected = ($_provider !== 'btcpay')?
-            __('WooCommerce: Coinsnap server is connected', 'coinsnap-for-woocommerce') : 
-            __('WooCommerce: BTCPay server is connected', 'coinsnap-for-woocommerce');
+            __('Coinsnap server is connected', 'coinsnap-for-woocommerce') : 
+            __('BTCPay server is connected', 'coinsnap-for-woocommerce');
         
         if( wp_verify_nonce($_nonce,'coinsnap-ajax-nonce') ){
-            $response = ['result' => false,'message' => $_message_disconnected,'display' => get_option('coinsnap_connection_status_display')];
-
+            $response = ['result' => false,'message' => $_message_disconnected];
+            
             try {
                 if (!CoinsnapApiHelper::checkApiConnection()) {
                     Logger::debug('API connection is not established');
                     $this->sendJsonResponse($response);
                 }
                 
-                $webhookExists = CoinsnapApiWebhook::webhookExists($apiHelper->url,$apiHelper->apiKey,$apiHelper->storeId);
+                if($_webhook){
+                    $webhookExists = CoinsnapApiWebhook::webhookExists($apiUrl,$apiKey,$storeId,$_provider);
 
-                if($webhookExists) {
-                    $response = ['result' => true,'message' => $_message_connected.' ('.$connectionData.')','display' => get_option('coinsnap_connection_status_display')];
-                    $this->sendJsonResponse($response);
+                    if($webhookExists){
+                        $response = ['result' => true,'message' => $_message_connected.' ('.$connectionData.')'];
+                        $this->sendJsonResponse($response);
+                    }
+
+                    $webhook = CoinsnapApiWebhook::registerWebhook($apiUrl,$apiKey,$storeId,$_provider);
+                    $response['result'] = (bool)$webhook;
+                    $response['message'] = $webhook ? $_message_connected.' ('.$connectionData.')' : $_message_disconnected;
                 }
-
-                $webhook = CoinsnapApiWebhook::registerWebhook($apiHelper->url,$apiHelper->apiKey,$apiHelper->storeId);
-                $response['result'] = (bool)$webhook;
-                $response['message'] = $webhook ? $_message_connected.' ('.$connectionData.')' : $_message_disconnected.' (Webhook)';
-                $response['display'] = get_option('coinsnap_connection_status_display');
+                
+                else {
+                    $response = ['result' => true,'message' => $_message_connected.' ('.$connectionData.')'];
+                }
+                $this->sendJsonResponse($response);
             }
             catch (Exception $e) {
-                $response['message'] =  __('WooCommerce: API connection is not established', 'coinsnap-for-woocommerce');
+                $response['message'] =  __('API connection is not established', 'coinsnap-for-woocommerce');
                 Logger::debug($e->getMessage());
             }
 
@@ -381,7 +393,7 @@ class CoinsnapWCPlugin {
      * Handles the BTCPay server AJAX callback from the GlobalSettings form.
      */
     public function btcpayApiUrlHandler() {
-        $_nonce = filter_input(INPUT_POST,'apiNonce',FILTER_SANITIZE_STRING);
+        $_nonce = filter_input(INPUT_POST,'apiNonce',FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         if ( !wp_verify_nonce( $_nonce, 'coinsnap-ajax-nonce' ) ) {
             wp_die('Unauthorized!', '', ['response' => 401]);
         }
@@ -389,7 +401,7 @@ class CoinsnapWCPlugin {
         Logger::debug('current_user_can_manage_options: ' . current_user_can( 'manage_options' ));
 
 	if ( current_user_can( 'manage_options' ) ) {
-            $host = filter_var(filter_input(INPUT_POST,'host',FILTER_SANITIZE_STRING), FILTER_VALIDATE_URL);
+            $host = filter_var(filter_input(INPUT_POST,'host',FILTER_SANITIZE_FULL_SPECIAL_CHARS), FILTER_VALIDATE_URL);
 
             if ($host === false || (substr( $host, 0, 7 ) !== "http://" && substr( $host, 0, 8 ) !== "https://")) {
                 wp_send_json_error("Error validating BTCPayServer URL.");
@@ -567,7 +579,7 @@ add_action( 'template_redirect', function() {
             Notice::addNotice('success', __('Successfully received api key and store id from BTCPay Server API. Please finish setup by saving this settings form.', 'coinsnap-for-woocommerce'));
 
             // Register a webhook.
-            if (CoinsnapApiWebhook::registerWebhook($btcpay_server_url, $apiData->getApiKey(), $apiData->getStoreID())) {
+            if (CoinsnapApiWebhook::registerWebhook($btcpay_server_url, $apiData->getApiKey(), $apiData->getStoreID(), 'btcpay')) {
                 $messageWebhookSuccess = __( 'Successfully registered a new webhook on BTCPay Server.', 'coinsnap-for-woocommerce' );
                 Notice::addNotice('success', $messageWebhookSuccess, true );
             }

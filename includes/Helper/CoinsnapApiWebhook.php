@@ -11,9 +11,9 @@ class CoinsnapApiWebhook {
     public const BTCPAY_WEBHOOK_EVENTS = ['InvoiceCreated','InvoiceExpired','InvoiceSettled','InvoiceProcessing','InvoiceInvalid'];
 
 //  Get locally stored webhook data and check if it exists on the store.
-    public static function webhookExists(string $apiUrl, string $apiKey, string $storeId): bool {
+    public static function webhookExists(string $apiUrl, string $apiKey, string $storeId, string $provider): bool {
 	$whClient = new Webhook( $apiUrl, $apiKey );
-	$storedWebhook = get_option( 'coinsnap_webhook' );
+	$storedWebhook = ($provider === 'btcpay')? get_option( 'coinsnap_btcpay_webhook' ) : get_option( 'coinsnap_webhook' );
         $isWebhook = false;
         
         try {
@@ -41,10 +41,10 @@ class CoinsnapApiWebhook {
 	/**
 	 * Register a webhook on Coinsnap and store it locally.
 	 */
-	public static function registerWebhook(string $apiUrl, $apiKey, $storeId): ?WebhookResult {
+	public static function registerWebhook(string $apiUrl, string $apiKey, string $storeId, string $provider): ?WebhookResult {
 		try {
 			$whClient = new Webhook( $apiUrl, $apiKey );
-                        $webhook_events = (get_option('coinsnap_provider')==='btcpay')? self::BTCPAY_WEBHOOK_EVENTS : self::COINSNAP_WEBHOOK_EVENTS;
+                        $webhook_events = ($provider === 'btcpay')? self::BTCPAY_WEBHOOK_EVENTS : self::COINSNAP_WEBHOOK_EVENTS;
 			$webhook = $whClient->createWebhook(
 				$storeId,   //$storeId
 				WC()->api_request_url( 'coinsnap' ), //$url
@@ -53,8 +53,10 @@ class CoinsnapApiWebhook {
 			);
 
 			// Store in option table.
+                        $webhook_option = ($provider === 'btcpay')? 'coinsnap_btcpay_webhook' : 'coinsnap_webhook';
+                        
 			update_option(
-				'coinsnap_webhook',
+				$webhook_option,
 				[
 					'id' => $webhook->getData()['id'],
 					'secret' => $webhook->getData()['secret'],

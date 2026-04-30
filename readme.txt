@@ -2,7 +2,7 @@
 Contributors: coinsnap
 Tags: Lightning, SATS, bitcoin, WooCommerce, payment gateway
 Tested up to: 6.9
-Stable tag: 1.7.6
+Stable tag: 1.7.7
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -411,3 +411,10 @@ If you have any other questions, please use our support area. After you have reg
 = 1.7.6 :: 2026-04-07 =
 * Compatibility with WooCommerce 10.6.2 is tested.
 * Compatibility with Wordpress 6.9.4 is tested.
+
+= 1.7.7 :: 2026-04-23 =
+* Update: Webhook option is separated for Coinsnap and BTCPay server.
+* Update: Webhook check is deleted from connection check by default.
+* Update: Added connection check button for Coinsnap gateway.
+* Added German language translation.
+* Compatibility with WooCommerce 10.7.0 is tested.

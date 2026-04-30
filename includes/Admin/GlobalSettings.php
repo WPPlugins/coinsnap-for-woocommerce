@@ -58,8 +58,7 @@ class GlobalSettings extends \WC_Settings_Page {
 		'title'       => esc_html_x( 'Store ID*', 'global_settings','coinsnap-for-woocommerce' ),
 		'type'        => 'text',
 		'desc_tip'    => _x( 'Your Coinsnap Store ID. You can find it on the store settings page on your <a href="https://app.coinsnap.io/" target="_blank">Coinsnap account</a>.', 'global_settings', 'coinsnap-for-woocommerce' ),
-		//'desc'        => _x( '<a href="#" class="coinsnap-api-key-link">Check connection</a>', 'global_settings', 'coinsnap-for-woocommerce' ),
-                'default'     => '',
+		'default'     => '',
                 'custom_attributes' => ['required' => 'required'],
 		'id' => 'coinsnap_store_id',
                 'class' => 'coinsnap required'
@@ -68,8 +67,8 @@ class GlobalSettings extends \WC_Settings_Page {
             'api_key' => [
                 'title'       => esc_html_x( 'API Key*', 'global_settings','coinsnap-for-woocommerce' ),
                 'type'        => 'text',
-                'desc_tip'    => _x( 'Your Coinsnap API Key. You can find it on the store settings page on your Coinsnap Server.', 'global_settings', 'coinsnap-for-woocommerce' ),
-		'desc'        => _x('Coinsnap API requires authentication with an API key.<br/>Generate your API key by visiting the <a href="https://app.coinsnap.io/register" target="_blank">Coinsnap registration Page</a>.', 'global_settings', 'coinsnap-for-woocommerce'),
+                'desc_tip'    => _x('Your Coinsnap API Key. You can find it on the store settings page on your Coinsnap Server.', 'global_settings', 'coinsnap-for-woocommerce' ),
+		'desc'        => _x('Coinsnap API requires authentication with an API key.', 'global_settings', 'coinsnap-for-woocommerce') . '<br/>' ._x('Generate your API key in the dashboard of your', 'global_settings', 'coinsnap-for-woocommerce') . ' <a href=“https://app.coinsnap.io/register” target=“_blank”>' . _x('Coinsnap account', 'global_settings', 'coinsnap-for-woocommerce' ) .'</a>.<br/><br/><button class="button button-primary coinsnap-check-link" type="button">' . _x( 'Check connection', 'global_settings', 'coinsnap-for-woocommerce' ) .'</button>',
                 'default'     => '',
                 'custom_attributes' => ['required' => 'required'],
 		'id' => 'coinsnap_api_key',
@@ -90,7 +89,7 @@ class GlobalSettings extends \WC_Settings_Page {
             'btcpay_store_wizard' => [
                 'title'       => esc_html_x( 'Setup wizard', 'global_settings','coinsnap-for-woocommerce' ),
 		'type'  => 'custom_markup',
-		'markup'  => '<button class="button button-primary btcpay btcpay-apikey-link" type="button" target="_blank">Generate API key</button>',
+		'markup'  => '<button class="button button-primary btcpay btcpay-apikey-link" type="button" target="_blank">' . _x( 'Generate API key', 'global_settings', 'coinsnap-for-woocommerce' ) .'</button>',
 		'id'    => 'btcpay_wizard_button'
             ],
 			
@@ -99,8 +98,7 @@ class GlobalSettings extends \WC_Settings_Page {
                 'title'       => esc_html_x( 'Store ID*', 'global_settings','coinsnap-for-woocommerce' ),
 		'type'        => 'text',
 		'desc_tip'    => _x( 'Your BTCPay Store ID. You can find it on the store settings page on your BTCPay Server.', 'global_settings', 'coinsnap-for-woocommerce' ),
-		//'desc'        => _x( '<a href="#" class="coinsnap-api-key-link">Check connection</a>', 'global_settings', 'coinsnap-for-woocommerce' ),
-                'default'     => '',
+		'default'     => '',
                 'custom_attributes' => ['required' => 'required'],
 		'id' => 'btcpay_store_id',
                 'class' => 'btcpay required'
@@ -197,14 +195,14 @@ class GlobalSettings extends \WC_Settings_Page {
                     if ( $apiAuth = CoinsnapApiHelper::checkApiConnection($apiUrl,$storeId,$apiKey) ){
                         
                         //  Check if we already have a webhook registered for that store.
-			if (CoinsnapApiWebhook::webhookExists( $apiUrl, $apiKey, $storeId )){
-                            $messageReuseWebhook = __( 'Webhook already exists, skipping webhook creation for store ', 'coinsnap-for-woocommerce' ).$storeId;
+			if (CoinsnapApiWebhook::webhookExists( $apiUrl, $apiKey, $storeId, $coinsnap_provider )){
+                            $messageReuseWebhook = __( 'Everything is set, you can start using the plugin.', 'coinsnap-for-woocommerce' );
                             Notice::addNotice('info', $messageReuseWebhook, true);
                             Logger::debug($messageReuseWebhook);
 			}
                         else {
                             // Register a new webhook.
-                            $webhook = CoinsnapApiWebhook::registerWebhook($apiUrl, $apiKey, $storeId);
+                            $webhook = CoinsnapApiWebhook::registerWebhook($apiUrl, $apiKey, $storeId, $coinsnap_provider);
                             Logger::debug('webhook '.wp_json_encode($webhook));
                                     
                                 
@@ -212,12 +210,12 @@ class GlobalSettings extends \WC_Settings_Page {
                             if ( $webhook ) {
                                 $messageWebhookSuccess = ($coinsnap_provider !== 'btcpay')? 
                                     __( 'Successfully registered a new webhook for store on Coinsnap Server.','coinsnap-for-woocommerce' ) :
-                                    __( 'Successfully registered a new webhook for store on the server ','coinsnap-for-woocommerce' ).$apiUrl;
+                                    __( 'Everything is set, you can start using the plugin.','coinsnap-for-woocommerce' );
                                 Notice::addNotice('success', $messageWebhookSuccess, true );
                                 Logger::debug( $messageWebhookSuccess );
                             }
                             else {
-				$messageWebhookError = __( 'Could not register a new webhook on the store ','coinsnap-for-woocommerce' ).$storeId;
+				$messageWebhookError = __( 'Setup is not complete. Check gateway credentials and try again.','coinsnap-for-woocommerce' ).$storeId;
 				Notice::addNotice('error', $messageWebhookError );
 				Logger::debug($messageWebhookError, true);
                             }
