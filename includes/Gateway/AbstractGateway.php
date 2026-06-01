@@ -462,6 +462,7 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
 
                 foreach ($headers as $key => $value) {
                     if (strtolower($key) === 'x-coinsnap-sig' || strtolower($key) === 'btcpay-sig') {
+                        $_provider = (strtolower($key) === 'btcpay-sig')? 'btcpay' : 'coinsnap';
                         $signature = $value;
                         $payloadKey = strtolower($key);
                     }
@@ -474,7 +475,7 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
                 }
 
                 // Validate the signature
-                if (!$this->apiHelper->validWebhookRequest($signature, $rawPostData)) {
+                if (!$this->apiHelper->validWebhookRequest($signature, $rawPostData, $_provider)) {
                     Logger::debug("Invalid webhook signature for $payloadKey ($signature) received");
                     wp_die('Invalid authentication signature', '', ['response' => 401]);
                 }
@@ -515,7 +516,7 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
                     }
 
                     // Process the order status
-                    $this->processOrderStatus($orders[0], $postData);
+                    $this->processOrderStatus($orders[0], $postData, $_provider);
 
                     // Return success
                     http_response_code(200);
@@ -534,8 +535,8 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
             }
         }
 
-	protected function processOrderStatus(\WC_Order $order, \stdClass $webhookData) {
-            $webhook_events = (get_option('coinsnap_provider')==='btcpay')? CoinsnapApiWebhook::BTCPAY_WEBHOOK_EVENTS : CoinsnapApiWebhook::COINSNAP_WEBHOOK_EVENTS;
+	protected function processOrderStatus(\WC_Order $order, \stdClass $webhookData, string $provider = 'coinsnap') {
+            $webhook_events = ($provider==='btcpay')? CoinsnapApiWebhook::BTCPAY_WEBHOOK_EVENTS : CoinsnapApiWebhook::COINSNAP_WEBHOOK_EVENTS;
             if (!in_array($webhookData->type, $webhook_events)) {
 			Logger::debug('Webhook event received but ignored: ' . $webhookData->type);
 			return;

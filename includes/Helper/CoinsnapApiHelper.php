@@ -20,14 +20,12 @@ class CoinsnapApiHelper {
     public $url;
     public $apiKey;
     public $storeId;
-    public $webhook;
 
     public function __construct() {
         if ( $config = self::getConfig() ) {
             $this->url = $config['url'];
             $this->apiKey = $config['api_key'];
             $this->storeId = $config['store_id'];
-            $this->webhook = $config['webhook'];
             $this->configured = true;
         }
     }
@@ -36,14 +34,12 @@ class CoinsnapApiHelper {
         $url = (get_option('coinsnap_provider')!=='btcpay')? COINSNAP_SERVER_URL : get_option('btcpay_server_url');
         $api_key = (get_option('coinsnap_provider')!=='btcpay')? get_option('coinsnap_api_key') : get_option('btcpay_api_key');
         $store_id = (get_option('coinsnap_provider')!=='btcpay')? get_option('coinsnap_store_id', null) : get_option('btcpay_store_id', null);
-        $webhook = get_option('coinsnap_webhook', null);
         
         if($url && $api_key) {
             return [
                 'url' => rtrim( $url, '/' ),
                 'api_key' => $api_key,
                 'store_id' => $store_id,
-		'webhook' => $webhook
             ];
         } 
         else {
@@ -156,10 +152,11 @@ class CoinsnapApiHelper {
 	}
 
 	//  Check webhook signature to be a valid request.
-	public function validWebhookRequest(string $signature, string $requestData): bool {
-        //    \Coinsnap\WC\Helper\Logger::debug( $signature . ' - ' . $requestData . ' - ' . $this->webhook['secret'], true );
+	public function validWebhookRequest(string $signature, string $requestData, string $provider = 'coinsnap'): bool {
+            $webhook = ($provider!=='btcpay')? get_option('coinsnap_webhook', null) : get_option('coinsnap_btcpay_webhook', null);
+            \Coinsnap\WC\Helper\Logger::debug( $signature . ' - ' . $requestData . ' - ' . $webhook['secret'], true );
             if ($this->configured) {
-                return Webhook::isIncomingWebhookRequestValid($requestData, $signature, $this->webhook['secret']);
+                return Webhook::isIncomingWebhookRequestValid($requestData, $signature, $webhook['secret']);
             }
             return false;
 	}

@@ -68,7 +68,7 @@ class GlobalSettings extends \WC_Settings_Page {
                 'title'       => esc_html_x( 'API Key*', 'global_settings','coinsnap-for-woocommerce' ),
                 'type'        => 'text',
                 'desc_tip'    => _x('Your Coinsnap API Key. You can find it on the store settings page on your Coinsnap Server.', 'global_settings', 'coinsnap-for-woocommerce' ),
-		'desc'        => _x('Coinsnap API requires authentication with an API key.', 'global_settings', 'coinsnap-for-woocommerce') . '<br/>' ._x('Generate your API key in the dashboard of your', 'global_settings', 'coinsnap-for-woocommerce') . ' <a href=“https://app.coinsnap.io/register” target=“_blank”>' . _x('Coinsnap account', 'global_settings', 'coinsnap-for-woocommerce' ) .'</a>.<br/><br/><button class="button button-primary coinsnap-check-link" type="button">' . _x( 'Check connection', 'global_settings', 'coinsnap-for-woocommerce' ) .'</button>',
+		'desc'        => _x('Coinsnap API requires authentication with an API key.', 'global_settings', 'coinsnap-for-woocommerce') . '<br/>' ._x('Generate your API key in the dashboard of your', 'global_settings', 'coinsnap-for-woocommerce') . ' <a href="https://app.coinsnap.io/" target="_blank">' . _x('Coinsnap account', 'global_settings', 'coinsnap-for-woocommerce' ) .'</a>.<br/><br/><button class="button button-primary coinsnap-check-link" type="button">' . _x( 'Check connection', 'global_settings', 'coinsnap-for-woocommerce' ) .'</button>',
                 'default'     => '',
                 'custom_attributes' => ['required' => 'required'],
 		'id' => 'coinsnap_api_key',

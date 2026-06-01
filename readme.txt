@@ -1,8 +1,8 @@
 === Bitcoin payment for WooCommerce ===
 Contributors: coinsnap
 Tags: Lightning, SATS, bitcoin, WooCommerce, payment gateway
-Tested up to: 6.9
-Stable tag: 1.7.7
+Tested up to: 7.0
+Stable tag: 1.7.8
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,8 +23,8 @@ Also, Coinsnap’s Bitcoin payment plugin for WooCommerce is the only such plugi
 
 = Accept Bitcoin payments with WooCommerce in only 3 steps: =
 
-1. Get your [free Coinsnap account](https://app.coinsnap.io/register) with just your email
-2. Install, activate and configure the plugin in your WordPress backend ([see the installation guide](https://coinsnap.io/modules/woocommerce/woocommerce-installation-guide/))
+1. Get your [free Coinsnap account](https://app.coinsnap.io/) with just your email
+2. Install, activate and configure the plugin in your WordPress backend ([see the installation guide](https://coinsnap.io/user-guides/woocommerce-bitcoin-user-guide/))
 3. Activate Bitcoin payments in WooCommerce and accept Bitcoin payments from your customers
 
 
@@ -59,15 +59,15 @@ Also, Coinsnap’s Bitcoin payment plugin for WooCommerce is the only such plugi
 = More information: =
 
 * Demo Store: [https://woocommerce.coinsnap.org/](https://woocommerce.coinsnap.org/)
-* Product page: [https://coinsnap.io/modules/woocommerce/](https://coinsnap.io/modules/woocommerce/)
-* Installation Guide: [https://coinsnap.io/modules/woocommerce/woocommerce-installation-guide/](https://coinsnap.io/modules/woocommerce/woocommerce-installation-guide/)
+* Product page: [https://coinsnap.io/shop-systems/woocommerce/](https://coinsnap.io/shop-systems/woocommerce/)
+* Installation Guide: [https://coinsnap.io/user-guides/woocommerce-bitcoin-user-guide/](https://coinsnap.io/user-guides/woocommerce-bitcoin-user-guide/)
 * Github plugin page: [https://github.com/Coinsnap/Coinsnap-for-Woocommerce](https://github.com/Coinsnap/Coinsnap-for-Woocommerce)
 
 = Documentation: =
 
 * [Coinsnap API (1.0) documentation](https://docs.coinsnap.io/)
 * [Frequently Asked Questions](https://coinsnap.io/help/coinsnap-faq/) 
-* [Terms and Conditions](https://coinsnap.io/info/general-terms-and-conditions/)
+* [Terms of Service](https://coinsnap.io/info/terms-of-service/)
 * [Privacy Policy](https://coinsnap.io/info/privacy-policy/)
 
 
@@ -92,7 +92,7 @@ You will see in a red message on the top of the tab, that there is a **Coinsnap 
 
 To do that, you need to enter your Coinsnap **Store ID** and your Coinsnap **API key**.
 
-These details are provided in your Coinsnap account in the **store settings** section. If you do not yet have a Coinsnap account, you can register under the following link: [Coinsnap registration](https://app.coinsnap.io/register).
+These details are provided in your Coinsnap account in the **store settings** section. If you do not yet have a Coinsnap account, you can register under the following link: [Coinsnap registration](https://app.coinsnap.io/).
 
 You will be asked to name your store, and to enter your Lightning wallet adress. When this is done you are ready for the next step.
 
@@ -158,7 +158,7 @@ Follow updates on plugin's [GitHub page](https://github.com/Coinsnap/coinsnap-wo
 
 = What are the requirements for accepting Bitcoin in my WooCommerce shop? =
 
-In addition to your WooCommerce shop, you need a [Coinsnap account](https://coinsnap.io/register) and a [Bitcoin Lightning Wallet](https://coinsnap.io/blog/how-do-i-get-a-lightning-wallet/). There are no further requirements.
+In addition to your WooCommerce shop, you need a [Coinsnap account](https://coinsnap.io/) and a [Bitcoin Lightning Wallet](https://coinsnap.io/blog/how-do-i-get-a-lightning-wallet/). There are no further requirements.
 
 = Can I customise my Bitcoin Lightning Checkout? =
 
@@ -166,7 +166,7 @@ Yes, you can determine the name of the payment method yourself and upload your o
 
 = Do I need technical knowledge for the installation? =
 
-You can set up the plugin yourself in just a few steps using our [installation instructions](https://coinsnap.io/coinsnap-for-woocommerce-installation-guide/). If you have any difficulties with the installation, you can also contact our [free installation service](https://share-eu1.hsforms.com/1T9orZQ1GRDKWmoS_pOxNtw2d98nw).
+You can set up the plugin yourself in just a few steps using our [installation instructions](https://coinsnap.io/user-guides/woocommerce-bitcoin-user-guide/). If you have any difficulties with the installation, you can also contact our [free installation service](https://share-eu1.hsforms.com/1T9orZQ1GRDKWmoS_pOxNtw2d98nw).
 
 = How quickly are Bitcoin payments credited? =
 
@@ -418,3 +418,9 @@ If you have any other questions, please use our support area. After you have reg
 * Update: Added connection check button for Coinsnap gateway.
 * Added German language translation.
 * Compatibility with WooCommerce 10.7.0 is tested.
+
+= 1.7.8 :: 2026-05-31 =
+* Update: Webhook payload request is available for Coinsnap and BTCPay server simultaneously.
+* Compatibility with WooCommerce 10.8.1 is tested.
+* Compatibility with Wordpress 7.0 is tested.
+* Compatibility with PHP 8.4 is tested.
