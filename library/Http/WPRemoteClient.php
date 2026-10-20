@@ -40,7 +40,7 @@ class WPRemoteClient implements ClientInterface {
         $wpRemoteArgs = array(
             'body' => $body,
             'method' => $method,
-            'timeout' => 5,
+            'timeout' => 10,
             'headers' => $headers,
         );
         
