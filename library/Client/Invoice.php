@@ -5,7 +5,6 @@ namespace Coinsnap\Client;
 if (!defined('ABSPATH')) {
     exit;
 }
-header('Access-Control-Allow-Origin: *');
 
 use Coinsnap\Result\InvoicePaymentMethod;
 use Coinsnap\Util\PreciseNumber;
@@ -29,30 +28,16 @@ class Invoice extends AbstractClient{
      */
     public function loadExchangeRates(): array {
         $url = 'https://api.coingecko.com/api/v3/exchange_rates';
-        $headers = [
-            'Host' => 'api.coingecko.com',
-            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0',
-            'Accept:' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-            'Accept-Language' => 'en-US,en;q=0.9',
-            'Accept-Encoding' => 'gzip, deflate, br, zstd',
-            'Connection' => 'keep-alive',
-            'Priority' => 'u=0, i',
-        ];
+        $headers = [];
         $method = 'GET';
-        $code = 1000;
+        $response = $this->getHttpClient()->request($method, $url, $headers);
         
-        while($code > 399){
-            if($code !== 1000){ sleep(2); }
-            $response = $this->getHttpClient()->request($method, $url, $headers);
-            $code = (int)$response->getStatus();
+        if ($response->getStatus() === 200) {
+            $body = json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR);
         }
-        
-        $body = json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR);        
-        /*
-        if ((int)$response->getStatus() < 400) {}
         else {
-            return array('result' => false, 'error' => 'ratesLoadingError ('.(int)$response->getStatus().')');
-        }*/
+            return array('result' => false, 'error' => 'ratesLoadingError');
+        }
         
         if (count($body)<1 || !isset($body['rates'])){
             return array('result' => false, 'error' => 'ratesListError');
@@ -63,13 +48,7 @@ class Invoice extends AbstractClient{
     
     public function checkPaymentData($amount,$currency,$provider = 'coinsnap',$mode = 'invoice'): array {
         
-        if(defined('COINSNAP_CURRENCY_RATES')){
-            $btcPayCurrencies = COINSNAP_CURRENCY_RATES;
-        }
-        else {
-            $btcPayCurrencies = $this->loadExchangeRates();
-            define('COINSNAP_CURRENCY_RATES',$btcPayCurrencies);
-        }
+        $btcPayCurrencies = $this->loadExchangeRates();
             
         if(!$btcPayCurrencies['result']){
                 return array('result' => false,'error' => $btcPayCurrencies['error'],'min_value' => '');

@@ -1,7 +1,7 @@
 <?php
+
 declare(strict_types=1);
 namespace Coinsnap\WC\Helper;
-defined( 'ABSPATH' ) || exit();
 
 use Coinsnap\Client\Invoice;
 use Coinsnap\Client\Server;
@@ -20,12 +20,14 @@ class CoinsnapApiHelper {
     public $url;
     public $apiKey;
     public $storeId;
+    public $webhook;
 
     public function __construct() {
         if ( $config = self::getConfig() ) {
             $this->url = $config['url'];
             $this->apiKey = $config['api_key'];
             $this->storeId = $config['store_id'];
+            $this->webhook = $config['webhook'];
             $this->configured = true;
         }
     }
@@ -34,12 +36,14 @@ class CoinsnapApiHelper {
         $url = (get_option('coinsnap_provider')!=='btcpay')? COINSNAP_SERVER_URL : get_option('btcpay_server_url');
         $api_key = (get_option('coinsnap_provider')!=='btcpay')? get_option('coinsnap_api_key') : get_option('btcpay_api_key');
         $store_id = (get_option('coinsnap_provider')!=='btcpay')? get_option('coinsnap_store_id', null) : get_option('btcpay_store_id', null);
+        $webhook = CoinsnapApiWebhook::getStored();
         
         if($url && $api_key) {
             return [
                 'url' => rtrim( $url, '/' ),
                 'api_key' => $api_key,
                 'store_id' => $store_id,
+		'webhook' => $webhook
             ];
         } 
         else {
@@ -74,7 +78,6 @@ class CoinsnapApiHelper {
         if ($config = self::getConfig()) {
             $client = new Store($config['url'], $config['api_key']);
             $store = $client->getStore($config['store_id']);
-            Logger::debug(wp_json_encode($store), true);
             if ($store->getData()['code'] === 200){ 
                 return (array)$store;
             }
@@ -152,13 +155,17 @@ class CoinsnapApiHelper {
 	}
 
 	//  Check webhook signature to be a valid request.
-	public function validWebhookRequest(string $signature, string $requestData, string $provider = 'coinsnap'): bool {
-            $webhook = ($provider!=='btcpay')? get_option('coinsnap_webhook', null) : get_option('coinsnap_btcpay_webhook', null);
-            \Coinsnap\WC\Helper\Logger::debug( $signature . ' - ' . $requestData . ' - ' . $webhook['secret'], true );
-            if ($this->configured) {
-                return Webhook::isIncomingWebhookRequestValid($requestData, $signature, $webhook['secret']);
+	//  $headers: lowercase header name => value. Only the header that matches the configured provider is accepted.
+	public function validWebhookRequest(array $headers, string $requestData): bool {
+            $secret = is_array($this->webhook) && is_string($this->webhook['secret'] ?? null) ? $this->webhook['secret'] : '';
+            if (!$this->configured || $secret === '') {
+                return false;
             }
-            return false;
+            if (get_option('coinsnap_provider') === 'btcpay') {
+                return Webhook::isIncomingWebhookRequestValid($requestData, (string) ($headers['btcpay-sig'] ?? ''), $secret);
+            }
+            // Only the timestamped header: the old X-Coinsnap-Sig has no time in it, so a captured webhook could be replayed forever.
+            return Webhook::isTimestampedSignatureValid($requestData, (string) ($headers['x-coinsnap-signature'] ?? ''), $secret);
 	}
 
 	//  Checks if the provided API config already exists in options table.
