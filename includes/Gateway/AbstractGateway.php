@@ -487,7 +487,7 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
 			// A correctly signed but old Coinsnap webhook is a replay: log it under its own reason.
 			$secret = is_array($this->apiHelper->webhook) ? (string) ($this->apiHelper->webhook['secret'] ?? '') : '';
 			$stale = get_option('coinsnap_provider') !== 'btcpay' && $secret !== '' && $rawPostData !== ''
-				&& \Coinsnap\Client\Webhook::isTimestampedSignatureValid($rawPostData, (string) ($headers['x-coinsnap-signature'] ?? ''), $secret, PHP_INT_MAX);
+				&& \Coinsnap\WC\Helper\WebhookSignature::isTimestampedValid($rawPostData, (string) ($headers['x-coinsnap-signature'] ?? ''), $secret, PHP_INT_MAX);
 			Logger::security('webhook rejected', $stale ? 'stale timestamp' : 'bad signature');
 			$this->webhookReply(401, 'Unauthorized');
 		}
@@ -990,7 +990,8 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
                     return $invoice;
                 }
                 catch ( \Throwable $e ) {
-                    Logger::debug( $e->getMessage(), true );
+                    // Status and the API's reason go to the log; the buyer keeps the generic message.
+                    Logger::debug( 'Invoice creation failed: ' . $e->getMessage() . ' ' . \Coinsnap\WC\Helper\CoinsnapApiHelper::apiReason($e), true );
                 }
             }
             
@@ -1063,6 +1064,8 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
                 'shippingTotal'  => (float) $order->get_shipping_total() > 0 ? (float) $order->get_shipping_total() : null,
                 'platform'       => 'woocommerce',
                 'pluginVersion'  => COINSNAP_WC_VERSION,
+                'plugin' => 'coinsnap-for-woocommerce',
+                'wpVersion' => get_bloginfo('version'),
                 'language'       => function_exists( 'determine_locale' ) ? determine_locale() : get_locale(),
             ] );
 	}

@@ -7,9 +7,8 @@
  * Author URI:      https://coinsnap.io/
  * Text Domain:     coinsnap-for-woocommerce
  * Domain Path:     /languages
- * Version:         1.8.0
+ * Version:         1.8.2
  * Requires PHP:    7.4
- * Tested up to:    7.1.5
  * Requires at least: 6.0
  * Requires Plugins: woocommerce
  * WC requires at least: 6.0
@@ -30,7 +29,7 @@ use Coinsnap\WC\Helper\Logger;
 
 defined( 'ABSPATH' ) || exit();
 if(!defined('COINSNAP_WC_PHP_VERSION')){define( 'COINSNAP_WC_PHP_VERSION', '7.4' );}
-if(!defined('COINSNAP_WC_VERSION')){define( 'COINSNAP_WC_VERSION', '1.8.0' );}
+if(!defined('COINSNAP_WC_VERSION')){define( 'COINSNAP_WC_VERSION', '1.8.2' );}
 if(!defined('COINSNAP_VERSION_KEY')){define( 'COINSNAP_VERSION_KEY', 'coinsnap_version' );}
 if(!defined('COINSNAP_PLUGIN_FILE_PATH')){define( 'COINSNAP_PLUGIN_FILE_PATH', plugin_dir_path( __FILE__ ) );}
 if(!defined('COINSNAP_PLUGIN_URL')){define( 'COINSNAP_PLUGIN_URL', plugin_dir_url(__FILE__ ) );}
@@ -58,7 +57,7 @@ class CoinsnapWCPlugin {
             add_action( 'admin_init', [ Notice::class, 'showFlash' ] );
             add_action( 'admin_init', [ CoinsnapApiWebhook::class, 'maybeRotateWebhook' ] );
             add_action( 'admin_enqueue_scripts', [ $this, 'connectionScriptsLoader' ] );
-            add_action( 'wp_ajax_coinsnap_connection_handler', [$this, 'coinsnapConnectionHandler'] );
+            add_action( 'wp_ajax_coinsnapwc_connection_handler', [$this, 'coinsnapConnectionHandler'] );
             add_action( 'wp_ajax_btcpay_server_apiurl_handler', [$this, 'btcpayApiUrlHandler'] );
             add_action( 'admin_post_coinsnap_check_payment', [$this, 'checkPaymentHandler'] );
             add_action( 'admin_notices', [$this, 'checkPaymentNotice'] );
@@ -266,10 +265,10 @@ class CoinsnapWCPlugin {
     public function connectionScriptsLoader(){
         wp_register_style('coinsnap-backend-style', plugins_url('assets/css/coinsnap-backend-style.css',__FILE__),array(),COINSNAP_WC_VERSION);
         wp_enqueue_style('coinsnap-backend-style');
-        wp_enqueue_script('coinsnap-admin-fields',plugin_dir_url( __FILE__ ) . 'assets/js/adminFields.js',[ 'jquery' ],COINSNAP_WC_VERSION,true);
-        wp_enqueue_script('coinsnap-connection-check',plugin_dir_url( __FILE__ ) . 'assets/js/connectionCheck.js',[ 'jquery' ],COINSNAP_WC_VERSION,true);
+        wp_enqueue_script('coinsnapwc-admin-fields',plugin_dir_url( __FILE__ ) . 'assets/js/adminFields.js',[ 'jquery' ],COINSNAP_WC_VERSION,true);
+        wp_enqueue_script('coinsnapwc-connection-check',plugin_dir_url( __FILE__ ) . 'assets/js/connectionCheck.js',[ 'jquery' ],COINSNAP_WC_VERSION,true);
         
-        wp_localize_script('coinsnap-connection-check', 'coinsnap_ajax', array(
+        wp_localize_script('coinsnapwc-connection-check', 'coinsnapwc_ajax', array(
           'ajax_url' => admin_url('admin-ajax.php'),
           'nonce'  => wp_create_nonce( 'coinsnap-admin-nonce' ),
         ));
@@ -309,7 +308,7 @@ class CoinsnapWCPlugin {
                     }
                 }
             }
-            catch (Exception $e) {
+            catch (\Throwable $e) {
                 Logger::debug($e->getMessage());
                 $response = [
                         'result' => false,
@@ -319,7 +318,13 @@ class CoinsnapWCPlugin {
             }
         }
         else {
-            $checkInvoice = $client->checkPaymentData(0,$currency,'coinsnap','calculation');
+            try {
+                $checkInvoice = $client->checkPaymentData(0,$currency,'coinsnap','calculation');
+            }
+            catch (\Throwable $e) {
+                // Never a fatal error in the status line (an older library copy of another Coinsnap plugin may load rates here).
+                Logger::debug($e->getMessage());
+            }
         }
         
         if(isset($checkInvoice) && $checkInvoice['result']){
@@ -354,13 +359,14 @@ class CoinsnapWCPlugin {
 
                 $webhook = CoinsnapApiWebhook::registerWebhook($apiHelper->url,$apiHelper->apiKey,$apiHelper->storeId);
                 $response['result'] = (bool)$webhook;
-                $response['message'] = $webhook ? $_message_connected.' ('.$connectionData.')' : $_message_disconnected.' (Webhook)';
+                $webhookReason = CoinsnapApiWebhook::$lastError;
+                $response['message'] = $webhook ? $_message_connected.' ('.$connectionData.')' : $_message_disconnected.' (Webhook'.($webhookReason !== '' ? ': '.esc_html($webhookReason) : '').')';
                 $response['display'] = get_option('coinsnap_connection_status_display');
             }
             catch (\Throwable $e) {
                 // Includes a failed webhook lookup; no new webhook is created then.
-                $response['message'] =  __('WooCommerce: API connection is not established', 'coinsnap-for-woocommerce');
-                Logger::debug($e->getMessage());
+                $response['message'] =  __('WooCommerce: API connection is not established', 'coinsnap-for-woocommerce').' ('.esc_html(CoinsnapApiHelper::apiErrorText($e)).')';
+                Logger::debug($e->getMessage().' '.CoinsnapApiHelper::apiReason($e), true);
             }
 
             $this->sendJsonResponse($response);
@@ -434,7 +440,7 @@ class CoinsnapWCPlugin {
             
             wp_enqueue_script('coinsnap-woocommerce-checkout',plugin_dir_url( __FILE__ ) . 'assets/js/coinsnap-woocommerce-checkout.js',[ 'jquery' ],COINSNAP_WC_VERSION,true);
         
-            wp_localize_script('coinsnap-woocommerce-checkout', 'coinsnap_ajax', array(
+            wp_localize_script('coinsnap-woocommerce-checkout', 'coinsnapwc_ajax', array(
               'ajax_url' => admin_url('admin-ajax.php'),
               'nonce'  => wp_create_nonce( 'coinsnap-ajax-nonce' ),
             ));
